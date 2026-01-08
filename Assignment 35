@@ -1,0 +1,35 @@
+What is the use @Test in TestNG?
+A test is represented by <test> and can contain one or more TestNG classes. A TestNG class is a Java class that contains at least one TestNG annotation. It is represented by the <class> tag and can contain one or more test methods. A test method is a Java method annotated by @Test in your source.
+
+
+Write a TestNG program to check if the user landed properly after login (https://www.saucedemo.com/)
+package SampleTestNG;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+public class LoginTest {
+	
+	@Test 
+	public void VerifyLogin() {
+		
+	WebDriver driver = new ChromeDriver();
+	driver.get("https://www.saucedemo.com/");
+	
+	driver.findElement(By.id("user-name")).sendKeys("problem_user");
+	driver.findElement(By.id("password")).sendKeys("secret_sauce");
+	driver.findElement(By.id("login-button")).click();
+	
+	String expectedUrl = "https://www.saucedemo.com/inventory.html";
+	String actualUrl = driver.getCurrentUrl();
+	
+	Assert.assertEquals(actualUrl, expectedUrl);
+	
+	driver.quit();
+	
+	}
+	
+}
